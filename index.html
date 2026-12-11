@@ -22,13 +22,26 @@ body {
   100% { transform: translateY(110vh) rotate(360deg); }
 }
 
+/* 标题部分 */
 .page-title {
-  color:#ffd966; font-size:2.6rem; margin-bottom:2rem; font-weight:600; letter-spacing:2px;
+  color:#ffd966; font-size:2.6rem; margin-bottom:0.5rem; font-weight:600; letter-spacing:2px;
   text-shadow:0 0 25px #ffd96680,0 0 6px #fff5cc; position:relative; z-index:2; text-align:center;
   font-family:'Georgia',serif;
 }
 .page-title span { display:inline-block; animation: twinkle 3s infinite alternate; }
 @keyframes twinkle { from{text-shadow:0 0 20px #ffd966,0 0 40px #ffb347;} to{text-shadow:0 0 30px #fff5cc,0 0 60px #ffd966;} }
+
+/* 新加的描述文字 */
+.page-description {
+  color: #b9d9c9;
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  z-index: 2;
+  position: relative;
+  font-style: italic;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
 
 .gift-grid {
   display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:2.5rem;
@@ -52,9 +65,9 @@ body {
   border-left:4px solid var(--box-color); border-right:4px solid var(--box-color);
   box-shadow:0 5px 14px black; word-break:break-word; transition:all .2s;
   min-height:75px; display:flex; align-items:center; justify-content:center;
+  letter-spacing: 1px;
 }
 
-/* code row: now supports a 3-button layout when unlocked */
 .code-section {
   margin-top:.8rem; display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; width:100%;
 }
@@ -73,7 +86,6 @@ body {
 .unlock-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #00000060; }
 .unlock-btn:disabled { opacity:.3; transform:translateY(3px); box-shadow:0 2px 0 #00000060; pointer-events:none; }
 
-/* NEW: close / reopen toggle button */
 .toggle-btn {
   background:#2c3a33; border:none; border-radius:60px; padding:.75rem 1.2rem;
   font-size:1rem; font-weight:700; color:#d6e6d6; cursor:pointer; transition:all .15s;
@@ -174,7 +186,12 @@ body {
 <body>
 <div class="snowflakes" id="snowflakes"></div>
 
+<!-- 标题 -->
 <h1 class="page-title"><span>🎄</span> Gifts for you <span>🎄</span></h1>
+
+<!-- 新加的描述（你可以自己改这句话） -->
+<p class="page-description">A special surprise made just for you. Find the codes to unlock your gifts!</p>
+
 <div class="gift-grid" id="giftGrid"></div>
 
 <div class="admin-fab" id="adminFab">🔐</div>
@@ -229,7 +246,6 @@ body {
 
 <script>
 (function(){
-  // ===== MANAGER CODE — change to your own secret =====
   const MANAGER_CODE = "Gifts for you";
 
   // ---------- SNOWFLAKES ----------
@@ -253,9 +269,9 @@ body {
   })();
 
   // ---------- DATA ----------
-  // 注意：这里第一个礼盒的 message 已经换成了你指定的摩斯密码
+  // 修改了第一个礼盒的摩斯密码 (Grace loves Ethan forever)
   let gifts = [
-    { id:'g1', code:'1234', message:'.--. .-. .- -.-. .   .-.. --- ...- . ...   . - .... .- -.   ..-. --- .-. .- .-.',
+    { id:'g1', code:'1234', message:'--. .-. .- -.-. . / .-.. --- ...- . ... / . - .... .- -. / ..-. --- .-. . ...- . .-.',
       color:'rgb(255, 200, 80)', unlocked:false, open:false, tilt:-2, yOffset:-8 }
   ];
   let nextId = 2;
@@ -325,7 +341,6 @@ body {
         msgDiv.style.borderLeftColor = gift.color;
         msgDiv.style.borderRightColor = gift.color;
       } else if (gift.unlocked){
-        // unlocked but currently closed by friend
         msgDiv.textContent = '📦 gift is closed — click "open" to see it again';
         msgDiv.style.opacity = '.6';
         msgDiv.style.fontStyle = 'italic';
@@ -343,7 +358,6 @@ body {
       codeSection.className = 'code-section';
 
       if (!gift.unlocked){
-        // still locked: show code input + unlock button
         const codeInput = document.createElement('input');
         codeInput.type = 'text';
         codeInput.className = 'code-input';
@@ -358,7 +372,7 @@ body {
           const entered = codeInput.value.trim();
           if (entered === gift.code){
             gift.unlocked = true;
-            gift.open = true;   // auto-open right after unlocking
+            gift.open = true;
             renderGiftGrid();
             renderAdminList();
           } else {
@@ -374,7 +388,6 @@ body {
         codeSection.appendChild(codeInput);
         codeSection.appendChild(unlockBtn);
       } else {
-        // already unlocked: show close (X) / open (↺) toggle
         const toggleBtn = document.createElement('button');
         toggleBtn.className = 'toggle-btn';
         if (gift.open){
@@ -437,7 +450,6 @@ body {
       const editRow = document.createElement('div');
       editRow.className = 'admin-edit-row';
 
-      // code
       const codeField = document.createElement('div');
       codeField.className = 'admin-field';
       const codeLabel = document.createElement('label');
@@ -449,7 +461,6 @@ body {
       codeField.appendChild(codeLabel);
       codeField.appendChild(codeEdit);
 
-      // message
       const msgField = document.createElement('div');
       msgField.className = 'admin-field';
       msgField.style.flex = '2 1 200px';
@@ -461,7 +472,6 @@ body {
       msgField.appendChild(msgLabel);
       msgField.appendChild(msgEdit);
 
-      // rgb
       const rgb = parseRGB(gift.color);
       const rgbField = document.createElement('div');
       rgbField.className = 'admin-field';
