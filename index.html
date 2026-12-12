@@ -22,7 +22,6 @@ body {
   100% { transform: translateY(110vh) rotate(360deg); }
 }
 
-/* 标题部分 */
 .page-title {
   color:#ffd966; font-size:2.6rem; margin-bottom:0.5rem; font-weight:600; letter-spacing:2px;
   text-shadow:0 0 25px #ffd96680,0 0 6px #fff5cc; position:relative; z-index:2; text-align:center;
@@ -31,7 +30,6 @@ body {
 .page-title span { display:inline-block; animation: twinkle 3s infinite alternate; }
 @keyframes twinkle { from{text-shadow:0 0 20px #ffd966,0 0 40px #ffb347;} to{text-shadow:0 0 30px #fff5cc,0 0 60px #ffd966;} }
 
-/* 新加的描述文字 */
 .page-description {
   color: #b9d9c9;
   font-size: 1.1rem;
@@ -65,7 +63,7 @@ body {
   border-left:4px solid var(--box-color); border-right:4px solid var(--box-color);
   box-shadow:0 5px 14px black; word-break:break-word; transition:all .2s;
   min-height:75px; display:flex; align-items:center; justify-content:center;
-  letter-spacing: 1px;
+  letter-spacing: 1px; white-space: pre-line;
 }
 
 .code-section {
@@ -186,17 +184,14 @@ body {
 <body>
 <div class="snowflakes" id="snowflakes"></div>
 
-<!-- 标题 -->
 <h1 class="page-title"><span>🎄</span> Gifts for you <span>🎄</span></h1>
 
-<!-- 新加的描述（你可以自己改这句话） -->
 <p class="page-description">A special surprise made just for you. Find the codes to unlock your gifts!</p>
 
 <div class="gift-grid" id="giftGrid"></div>
 
 <div class="admin-fab" id="adminFab">🔐</div>
 
-<!-- login modal -->
 <div class="modal-overlay" id="adminLoginPanel">
   <div class="login-box">
     <h3>🔑 manager login</h3>
@@ -207,7 +202,6 @@ body {
   </div>
 </div>
 
-<!-- main admin panel -->
 <div class="modal-overlay" id="adminPanel">
   <div class="admin-content">
     <h3>🔧 gift box manager</h3>
@@ -269,12 +263,14 @@ body {
   })();
 
   // ---------- DATA ----------
-  // 修改了第一个礼盒的摩斯密码 (Grace loves Ethan forever)
   let gifts = [
     { id:'g1', code:'1234', message:'--. .-. .- -.-. . / .-.. --- ...- . ... / . - .... .- -. / ..-. --- .-. . ...- . .-.',
-      color:'rgb(255, 200, 80)', unlocked:false, open:false, tilt:-2, yOffset:-8 }
+      color:'rgb(255, 200, 80)', unlocked:false, open:false, tilt:-2, yOffset:-8 },
+    { id:'g2', code:'VEX',
+      message:'你还好吗？有没有好好吃饭、好好睡觉？有没有想我？\n\n难过的时候一定不要一个人偷偷憋着，哪里不舒服也要告诉我。我会一直在，一直陪着你。\n\n其实我还想跟你说好多好多话。你要记得，不管发生什么事，你都不是一个人。你累了就靠一靠，不想说话也没关系，我就在旁边待着，安安静静陪着你也行。你不用总是那么懂事，不用什么都自己扛，在我这里你可以脆弱，可以发脾气，可以不好好说话——我都接得住。\n\n还有，不用那么纠结VEX的成绩，我知道你一定可以的。你只是现在给自己压力太大了。慢慢做，一点一点来，你肯定可以的。反正就是要好好的。\n\n还有——不准丢下我一个人，你不准走。你还要见我，还要跟我玩儿。我们还有好多照片没拍，好多礼物我还没送你呢。\n\n我还想和你去很多地方，吃很多顿饭，看很多次日落。想听你讲那些乱七八糟的小事，想看你笑，想在你难过的时候第一个出现。这些事我都记着呢，一件都还没做，所以你必须好好的。\n\n所以，你要好好的。等我们见面，把没拍的照片拍了，没送的礼物送了，没玩够的统统玩回来。我等你。',
+      color:'rgb(180, 120, 255)', unlocked:false, open:false, tilt:2, yOffset:6 }
   ];
-  let nextId = 2;
+  let nextId = 3;
 
   // ---------- DOM ----------
   const giftGrid = document.getElementById('giftGrid');
