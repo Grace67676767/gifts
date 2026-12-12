@@ -21,7 +21,6 @@ body {
   0%   { transform: translateY(0) rotate(0deg); }
   100% { transform: translateY(110vh) rotate(360deg); }
 }
-
 .page-title {
   color:#ffd966; font-size:2.6rem; margin-bottom:0.5rem; font-weight:600; letter-spacing:2px;
   text-shadow:0 0 25px #ffd96680,0 0 6px #fff5cc; position:relative; z-index:2; text-align:center;
@@ -29,18 +28,10 @@ body {
 }
 .page-title span { display:inline-block; animation: twinkle 3s infinite alternate; }
 @keyframes twinkle { from{text-shadow:0 0 20px #ffd966,0 0 40px #ffb347;} to{text-shadow:0 0 30px #fff5cc,0 0 60px #ffd966;} }
-
 .page-description {
-  color: #b9d9c9;
-  font-size: 1.1rem;
-  margin-bottom: 2.5rem;
-  text-align: center;
-  z-index: 2;
-  position: relative;
-  font-style: italic;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  color: #b9d9c9; font-size: 1.1rem; margin-bottom: 2.5rem; text-align: center;
+  z-index: 2; position: relative; font-style: italic; text-shadow: 0 2px 4px rgba(0,0,0,0.5);
 }
-
 .gift-grid {
   display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:2.5rem;
   max-width:1200px; width:100%; margin:0 auto; position:relative; z-index:2;
@@ -51,8 +42,7 @@ body {
   transition:transform .2s,box-shadow .2s;
   box-shadow:0 20px 35px -10px rgba(0,0,0,.9),0 0 0 2px var(--box-color) inset,0 0 25px var(--box-color);
   border:1px solid var(--box-color);
-  transform:rotate(var(--tilt,0deg)) translateY(var(--y-offset,0px));
-  position:relative;
+  transform:rotate(var(--tilt,0deg)) translateY(var(--y-offset,0px)); position:relative;
 }
 .gift-item::before { content:'🎄'; position:absolute; top:-18px; font-size:1.8rem; filter:drop-shadow(0 4px 6px black); opacity:.8; }
 .box-icon { font-size:5.5rem; line-height:1; filter:drop-shadow(0 8px 10px black); transition:transform .3s,filter .3s; cursor:pointer; user-select:none; transform:scale(1); }
@@ -65,10 +55,9 @@ body {
   min-height:75px; display:flex; align-items:center; justify-content:center;
   letter-spacing: 1px; white-space: pre-line;
 }
-
-.code-section {
-  margin-top:.8rem; display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; width:100%;
-}
+.code-section { margin-top:.8rem; display:flex; flex-direction:column; gap:.6rem; justify-content:center; align-items:center; width:100%; }
+.input-row { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; width:100%; }
+.hint-text { font-size: 0.85rem; color: #b9d9c9; font-style: italic; text-align: center; opacity: 0.8; margin-bottom: 0.2rem; }
 .code-input {
   background:#18201c; border:2px solid #3d554a; border-radius:60px; padding:.75rem 1rem;
   font-size:1.2rem; width:130px; text-align:center; letter-spacing:3px; color:#ffe9b0; font-weight:600;
@@ -83,7 +72,6 @@ body {
 }
 .unlock-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #00000060; }
 .unlock-btn:disabled { opacity:.3; transform:translateY(3px); box-shadow:0 2px 0 #00000060; pointer-events:none; }
-
 .toggle-btn {
   background:#2c3a33; border:none; border-radius:60px; padding:.75rem 1.2rem;
   font-size:1rem; font-weight:700; color:#d6e6d6; cursor:pointer; transition:all .15s;
@@ -92,12 +80,10 @@ body {
 }
 .toggle-btn:active { transform:translateY(4px); box-shadow:0 1px 0 #0f1612; }
 .toggle-btn:hover { background:#3a4c42; }
-
 .status-badge {
   font-size:.8rem; background:#1c2b24; padding:.3rem 1.2rem; border-radius:30px;
   color:#cbb5ff; margin-bottom:.5rem; border:1px solid var(--box-color);
 }
-
 .admin-fab {
   position:fixed; bottom:2rem; right:2rem; width:70px; height:70px; border-radius:50%;
   background:#ffd966; border:3px solid #ffffffc0; box-shadow:0 10px 25px rgba(0,0,0,.7);
@@ -105,14 +91,12 @@ body {
   transition:all .2s; z-index:1000; color:#1e1e2a; font-weight:bold;
 }
 .admin-fab:hover { transform:scale(1.08); background:#ffe28c; }
-
 .modal-overlay {
   position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.85);
   backdrop-filter:blur(12px); display:none; align-items:center; justify-content:center;
   padding:1.5rem; z-index:2000;
 }
 .modal-overlay.active { display:flex; }
-
 .login-box {
   background:#16201b; border:2px solid #ffd966; border-radius:40px; max-width:400px; width:100%;
   padding:2.5rem 2rem; box-shadow:0 25px 50px black; color:#e6f0e6; text-align:center;
@@ -131,7 +115,6 @@ body {
 .login-btn:active { transform:translateY(3px); box-shadow:0 2px 0 #b38f40; }
 .login-error { color:#ff6b6b; font-size:.9rem; margin-top:1rem; min-height:1.2rem; }
 .cancel-login { background:transparent; border:none; color:#7a8f82; margin-top:1rem; cursor:pointer; font-size:.9rem; text-decoration:underline; }
-
 .admin-content {
   background:#16201b; border:2px solid #ffd966; border-radius:40px; max-width:760px; width:100%;
   max-height:85vh; overflow-y:auto; padding:2rem; box-shadow:0 25px 50px black; color:#e6f0e6;
@@ -185,11 +168,9 @@ body {
 <div class="snowflakes" id="snowflakes"></div>
 
 <h1 class="page-title"><span>🎄</span> Gifts for you <span>🎄</span></h1>
-
 <p class="page-description">A special surprise made just for you. Find the codes to unlock your gifts!</p>
 
 <div class="gift-grid" id="giftGrid"></div>
-
 <div class="admin-fab" id="adminFab">🔐</div>
 
 <div class="modal-overlay" id="adminLoginPanel">
@@ -205,7 +186,6 @@ body {
 <div class="modal-overlay" id="adminPanel">
   <div class="admin-content">
     <h3>🔧 gift box manager</h3>
-
     <p style="color:#b9d9c9; margin-bottom:1rem; font-size:.95rem;">➕ add a new gift box</p>
     <div class="admin-row">
       <div class="admin-field">
@@ -229,11 +209,9 @@ body {
       </div>
       <button class="admin-btn" id="addGiftBtn">+ add</button>
     </div>
-
     <hr class="section-divider">
     <h4 style="color:#ffd966; margin:0 0 .8rem;">✏️ edit existing boxes</h4>
     <div id="adminList" class="admin-list"></div>
-
     <button class="close-admin" id="closeAdminBtn">close</button>
   </div>
 </div>
@@ -242,7 +220,6 @@ body {
 (function(){
   const MANAGER_CODE = "Gifts for you";
 
-  // ---------- SNOWFLAKES ----------
   (function makeSnow(){
     const container = document.getElementById('snowflakes');
     const flakes = ['❄','❅','❆','✻','✼','❄','❅'];
@@ -262,17 +239,16 @@ body {
     }
   })();
 
-  // ---------- DATA ----------
   let gifts = [
     { id:'g1', code:'1234', message:'--. .-. .- -.-. . / .-.. --- ...- . ... / . - .... .- -. / ..-. --- .-. . ...- . .-.',
       color:'rgb(255, 200, 80)', unlocked:false, open:false, tilt:-2, yOffset:-8 },
-    { id:'g2', code:'VEX',
-      message:'你还好吗？有没有好好吃饭、好好睡觉？有没有想我？\n\n难过的时候一定不要一个人偷偷憋着，哪里不舒服也要告诉我。我会一直在，一直陪着你。\n\n其实我还想跟你说好多好多话。你要记得，不管发生什么事，你都不是一个人。你累了就靠一靠，不想说话也没关系，我就在旁边待着，安安静静陪着你也行。你不用总是那么懂事，不用什么都自己扛，在我这里你可以脆弱，可以发脾气，可以不好好说话——我都接得住。\n\n还有，不用那么纠结VEX的成绩，我知道你一定可以的。你只是现在给自己压力太大了。慢慢做，一点一点来，你肯定可以的。反正就是要好好的。\n\n还有——不准丢下我一个人，你不准走。你还要见我，还要跟我玩儿。我们还有好多照片没拍，好多礼物我还没送你呢。\n\n我还想和你去很多地方，吃很多顿饭，看很多次日落。想听你讲那些乱七八糟的小事，想看你笑，想在你难过的时候第一个出现。这些事我都记着呢，一件都还没做，所以你必须好好的。\n\n所以，你要好好的。等我们见面，把没拍的照片拍了，没送的礼物送了，没玩够的统统玩回来。我等你。',
+    { id:'g2', code:'love', 
+      hint:'💡 Hint: A word from the gift box before',
+      message:'你还好吗？有没有好好吃饭、好好睡觉？有没有想我？\n\n难过的时候一定不要一个人偷偷憋着，身体不舒服也千万不要强撑着，一定要告诉我。虽然我可能做不了什么，但我一定会一直在你身边陪着你。\n\n其实我还想跟你说好多好多话。你要记得，不管发生什么事，你都不是一个人。你累了就靠一靠，不想说话也没关系，我就在旁边待着，安安静静陪着你也行。你不用总是那么懂事，不用什么都自己扛，在我这里你可以脆弱，可以发脾气，可以不好好说话——我都接得住。\n\n还有，不用那么纠结VEX的成绩，我知道你一定可以的。你只是现在给自己压力太大了。慢慢做，一点一点来，你肯定可以的。反正就是要好好的。\n\n还有——不准丢下我一个人，你不准走。你还要见我，还要跟我玩儿。我们还有好多照片没拍，好多礼物我还没送你呢。\n\n我还想和你去很多地方，吃很多顿饭，看很多次日落。想听你讲那些乱七八糟的小事，想看你笑，想在你难过的时候第一个出现。这些事我都记着呢，一件都还没做，所以你必须好好的。\n\n所以，你要好好的。等我们见面，把没拍的照片拍了，没送的礼物送了，没玩够的统统玩回来。我等你。',
       color:'rgb(180, 120, 255)', unlocked:false, open:false, tilt:2, yOffset:6 }
   ];
   let nextId = 3;
 
-  // ---------- DOM ----------
   const giftGrid = document.getElementById('giftGrid');
   const adminFab = document.getElementById('adminFab');
   const adminLoginPanel = document.getElementById('adminLoginPanel');
@@ -306,7 +282,6 @@ body {
   [rVal,gVal,bVal].forEach(inp => inp.addEventListener('input', updatePreview));
   updatePreview();
 
-  // ---------- RENDER GIFT GRID ----------
   function renderGiftGrid(){
     giftGrid.innerHTML = '';
     gifts.forEach((gift,index) => {
@@ -354,6 +329,16 @@ body {
       codeSection.className = 'code-section';
 
       if (!gift.unlocked){
+        if (gift.hint) {
+          const hintDiv = document.createElement('div');
+          hintDiv.className = 'hint-text';
+          hintDiv.textContent = gift.hint;
+          codeSection.appendChild(hintDiv);
+        }
+
+        const inputRow = document.createElement('div');
+        inputRow.className = 'input-row';
+
         const codeInput = document.createElement('input');
         codeInput.type = 'text';
         codeInput.className = 'code-input';
@@ -366,7 +351,7 @@ body {
 
         unlockBtn.addEventListener('click', () => {
           const entered = codeInput.value.trim();
-          if (entered === gift.code){
+          if (entered.toLowerCase() === gift.code.toLowerCase()){
             gift.unlocked = true;
             gift.open = true;
             renderGiftGrid();
@@ -381,8 +366,9 @@ body {
           if (e.key === 'Enter'){ e.preventDefault(); unlockBtn.click(); }
         });
 
-        codeSection.appendChild(codeInput);
-        codeSection.appendChild(unlockBtn);
+        inputRow.appendChild(codeInput);
+        inputRow.appendChild(unlockBtn);
+        codeSection.appendChild(inputRow);
       } else {
         const toggleBtn = document.createElement('button');
         toggleBtn.className = 'toggle-btn';
@@ -412,7 +398,6 @@ body {
     });
   }
 
-  // ---------- RENDER ADMIN LIST ----------
   function renderAdminList(){
     adminList.innerHTML = '';
     if (gifts.length === 0){
@@ -523,7 +508,6 @@ body {
     });
   }
 
-  // ---------- ADD NEW GIFT ----------
   function addNewGift(){
     const code = newCodeInput.value.trim();
     const message = newMessageInput.value.trim();
@@ -555,7 +539,6 @@ body {
     renderAdminList();
   }
 
-  // ---------- LOGIN / PANEL ----------
   function showLogin(){
     managerCodeInput.value = '';
     loginError.textContent = '';
@@ -578,7 +561,6 @@ body {
     }
   }
 
-  // ---------- EVENTS ----------
   adminFab.addEventListener('click', showLogin);
   loginBtn.addEventListener('click', attemptLogin);
   managerCodeInput.addEventListener('keypress', e => {
@@ -599,7 +581,6 @@ body {
     });
   });
 
-  // ---------- INIT ----------
   renderGiftGrid();
   renderAdminList();
 })();
