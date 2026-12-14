@@ -50,10 +50,10 @@ body {
 
 .hint-text { 
   font-size: 0.85rem; color: #b9d9c9; font-style: italic; text-align: center; 
-  opacity: 0.9; margin: 0.5rem 0 0.5rem; padding: 0 0.5rem; line-height: 1.4;
+  opacity: 0.9; margin: 0.5rem 0; padding: 0 0.5rem; line-height: 1.4;
 }
 
-/* 修复了这里的排版规则 */
+/* 修复后的消息框样式 */
 .box-message {
   background:#0c1210; border-radius:28px; padding:1.3rem .9rem; margin:0 0 .8rem; width:100%;
   text-align:left; color:#f0f7f0; font-size:0.95rem; font-weight:400;
@@ -62,6 +62,15 @@ body {
   min-height:75px; display:flex; align-items:center; justify-content:flex-start;
   letter-spacing: 0.5px; line-height: 1.6;
   white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word;
+}
+
+/* 专门为第三个礼盒加上强制换行的 span 样式 */
+.box-message span {
+  display: block;
+  margin-top: 0.5rem;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 .code-section { margin-top:.5rem; display:flex; flex-direction:column; gap:.6rem; justify-content:center; align-items:center; width:100%; }
