@@ -47,17 +47,20 @@ body {
 .gift-item::before { content:'🎄'; position:absolute; top:-18px; font-size:1.8rem; filter:drop-shadow(0 4px 6px black); opacity:.8; }
 .box-icon { font-size:5.5rem; line-height:1; filter:drop-shadow(0 8px 10px black); transition:transform .3s,filter .3s; cursor:pointer; user-select:none; transform:scale(1); }
 .box-icon.unlocked { transform:scale(1.05); filter:drop-shadow(0 0 22px var(--box-color)); }
+.hint-text { 
+  font-size: 0.85rem; color: #b9d9c9; font-style: italic; text-align: center; 
+  opacity: 0.9; margin: 0.5rem 0 0.5rem; padding: 0 0.5rem; line-height: 1.4;
+}
 .box-message {
-  background:#0c1210; border-radius:28px; padding:1.3rem .9rem; margin:1.3rem 0 .8rem; width:100%;
-  text-align:center; color:#f0f7f0; font-size:1rem; font-weight:400;
+  background:#0c1210; border-radius:28px; padding:1.3rem .9rem; margin:0 0 .8rem; width:100%;
+  text-align:center; color:#f0f7f0; font-size:0.95rem; font-weight:400;
   border-left:4px solid var(--box-color); border-right:4px solid var(--box-color);
   box-shadow:0 5px 14px black; word-break:break-word; transition:all .2s;
   min-height:75px; display:flex; align-items:center; justify-content:center;
-  letter-spacing: 1px; white-space: pre-line;
+  letter-spacing: 0.5px; white-space: pre-line; line-height: 1.6;
 }
-.code-section { margin-top:.8rem; display:flex; flex-direction:column; gap:.6rem; justify-content:center; align-items:center; width:100%; }
+.code-section { margin-top:.5rem; display:flex; flex-direction:column; gap:.6rem; justify-content:center; align-items:center; width:100%; }
 .input-row { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; width:100%; }
-.hint-text { font-size: 0.85rem; color: #b9d9c9; font-style: italic; text-align: center; opacity: 0.8; margin-bottom: 0.2rem; }
 .code-input {
   background:#18201c; border:2px solid #3d554a; border-radius:60px; padding:.75rem 1rem;
   font-size:1.2rem; width:130px; text-align:center; letter-spacing:3px; color:#ffe9b0; font-weight:600;
@@ -261,9 +264,28 @@ body {
       open:false, 
       tilt:2, 
       yOffset:6 
+    },
+    { 
+      id:'g3', 
+      code:'20251023', 
+      hint:'💡 Hint: The day when our story began.',
+      message:`不知不觉，我们已经认识 400 天啦！🎉
+这 400 天里，你辛苦啦。我偷偷给你准备了一本专属的「生活兑换券」，没有期限，随时有效。希望你每天都能开开心心的，想要兑换的时候，随时来找我兑现哦！👇
+
+<span style="color:#FF8C00">🎟️ 【好好吃饭券】</span> 凭此券，可强制要求我陪你吃一顿大餐（想吃什么随便点，我买单！）
+<span style="color:#32CD32">🎟️ 【早点睡觉券】</span> 凭此券，今晚必须放下手头所有事情，听我给你讲睡前故事（或者哄你睡觉）。
+<span style="color:#FF69B4">🎟️ 【无限抱抱券】</span> 凭此券，见面时可兑换一个超长待机、绝不松手的紧紧拥抱。
+<span style="color:#00BFFF">🎟️ 【专属树洞券】</span> 凭此券，你可以随时向我吐槽任何不开心的事，我保证100%站在你这边。
+<span style="color:#FFD700">🎟️ 【愿望成真券】</span> 终极万能券！凭此券可向我提一个要求（只要我能做到，绝不拒绝）。
+<span style="color:#BA55D3">🎟️ 【召唤陪伴券】</span> 凭此券，即使不在身边，你也可以随时打语音/视频给我，我会放下手里的事陪你。`,
+      color:'rgb(255, 150, 180)', 
+      unlocked:false, 
+      open:false, 
+      tilt:-1, 
+      yOffset:10 
     }
   ];
-  let nextId = 3;
+  let nextId = 4;
 
   const giftGrid = document.getElementById('giftGrid');
   const adminFab = document.getElementById('adminFab');
@@ -321,10 +343,17 @@ body {
       icon.textContent = '🎁';
       icon.style.filter = gift.open ? `drop-shadow(0 0 22px ${gift.color})` : 'drop-shadow(0 8px 10px black)';
 
+      if (gift.hint && !gift.unlocked) {
+        const hintDiv = document.createElement('div');
+        hintDiv.className = 'hint-text';
+        hintDiv.textContent = gift.hint;
+        item.appendChild(hintDiv);
+      }
+
       const msgDiv = document.createElement('div');
       msgDiv.className = 'box-message';
       if (gift.open){
-        msgDiv.textContent = gift.message;
+        msgDiv.innerHTML = gift.message;
         msgDiv.style.borderLeftColor = gift.color;
         msgDiv.style.borderRightColor = gift.color;
       } else if (gift.unlocked){
@@ -345,13 +374,6 @@ body {
       codeSection.className = 'code-section';
 
       if (!gift.unlocked){
-        if (gift.hint) {
-          const hintDiv = document.createElement('div');
-          hintDiv.className = 'hint-text';
-          hintDiv.textContent = gift.hint;
-          codeSection.appendChild(hintDiv);
-        }
-
         const inputRow = document.createElement('div');
         inputRow.className = 'input-row';
 
@@ -465,7 +487,7 @@ body {
       msgLabel.textContent = 'message';
       const msgEdit = document.createElement('input');
       msgEdit.type = 'text';
-      msgEdit.value = gift.message;
+      msgEdit.value = gift.message.replace(/<[^>]*>?/gm, '');
       msgField.appendChild(msgLabel);
       msgField.appendChild(msgEdit);
 
