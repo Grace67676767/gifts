@@ -34,11 +34,11 @@ body {
 }
 .gift-grid {
   display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:2.5rem;
-  max-width:1200px; width:100%; margin:0 auto; position:relative; z-index:2;
+  max-width:1400px; width:100%; margin:0 auto; position:relative; z-index:2;
 }
 .gift-item {
   background:rgba(255,255,255,0.06); backdrop-filter:blur(10px); border-radius:40px;
-  padding:1.8rem 1.5rem 2rem; width:300px; display:flex; flex-direction:column; align-items:center;
+  padding:1.8rem 1.5rem 2rem; width:320px; display:flex; flex-direction:column; align-items:center;
   transition:transform .2s,box-shadow .2s;
   box-shadow:0 20px 35px -10px rgba(0,0,0,.9),0 0 0 2px var(--box-color) inset,0 0 25px var(--box-color);
   border:1px solid var(--box-color);
@@ -47,18 +47,23 @@ body {
 .gift-item::before { content:'🎄'; position:absolute; top:-18px; font-size:1.8rem; filter:drop-shadow(0 4px 6px black); opacity:.8; }
 .box-icon { font-size:5.5rem; line-height:1; filter:drop-shadow(0 8px 10px black); transition:transform .3s,filter .3s; cursor:pointer; user-select:none; transform:scale(1); }
 .box-icon.unlocked { transform:scale(1.05); filter:drop-shadow(0 0 22px var(--box-color)); }
+
 .hint-text { 
   font-size: 0.85rem; color: #b9d9c9; font-style: italic; text-align: center; 
   opacity: 0.9; margin: 0.5rem 0 0.5rem; padding: 0 0.5rem; line-height: 1.4;
 }
+
+/* 修复了这里的排版规则 */
 .box-message {
   background:#0c1210; border-radius:28px; padding:1.3rem .9rem; margin:0 0 .8rem; width:100%;
-  text-align:center; color:#f0f7f0; font-size:0.95rem; font-weight:400;
+  text-align:left; color:#f0f7f0; font-size:0.95rem; font-weight:400;
   border-left:4px solid var(--box-color); border-right:4px solid var(--box-color);
-  box-shadow:0 5px 14px black; word-break:break-word; transition:all .2s;
-  min-height:75px; display:flex; align-items:center; justify-content:center;
-  letter-spacing: 0.5px; white-space: pre-line; line-height: 1.6;
+  box-shadow:0 5px 14px black; transition:all .2s;
+  min-height:75px; display:flex; align-items:center; justify-content:flex-start;
+  letter-spacing: 0.5px; line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word;
 }
+
 .code-section { margin-top:.5rem; display:flex; flex-direction:column; gap:.6rem; justify-content:center; align-items:center; width:100%; }
 .input-row { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; align-items:center; width:100%; }
 .code-input {
