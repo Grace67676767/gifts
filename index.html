@@ -43,6 +43,8 @@ body {
   box-shadow:0 20px 35px -10px rgba(0,0,0,.9),0 0 0 2px var(--box-color) inset,0 0 25px var(--box-color);
   border:1px solid var(--box-color);
   transform:rotate(var(--tilt,0deg)) translateY(var(--y-offset,0px)); position:relative;
+  /* 加上这一行防止长文本撑破盒子 */
+  word-wrap: break-word; 
 }
 .gift-item::before { content:'🎄'; position:absolute; top:-18px; font-size:1.8rem; filter:drop-shadow(0 4px 6px black); opacity:.8; }
 .box-icon { font-size:5.5rem; line-height:1; filter:drop-shadow(0 8px 10px black); transition:transform .3s,filter .3s; cursor:pointer; user-select:none; transform:scale(1); }
@@ -50,27 +52,23 @@ body {
 
 .hint-text { 
   font-size: 0.85rem; color: #b9d9c9; font-style: italic; text-align: center; 
-  opacity: 0.9; margin: 0.5rem 0; padding: 0 0.5rem; line-height: 1.4;
+  opacity: 0.9; margin: 0.5rem 0 1rem 0; padding: 0 0.5rem; line-height: 1.4;
 }
 
-/* 修复后的消息框样式 */
+/* 💡 最核心的修复：抛弃 flex 布局，让文本像正常段落一样横排换行 */
 .box-message {
-  background:#0c1210; border-radius:28px; padding:1.3rem .9rem; margin:0 0 .8rem; width:100%;
+  background:#0c1210; border-radius:28px; padding:1.3rem 1rem; margin:0 0 .8rem; width:100%;
   text-align:left; color:#f0f7f0; font-size:0.95rem; font-weight:400;
   border-left:4px solid var(--box-color); border-right:4px solid var(--box-color);
   box-shadow:0 5px 14px black; transition:all .2s;
-  min-height:75px; display:flex; align-items:center; justify-content:flex-start;
-  letter-spacing: 0.5px; line-height: 1.6;
-  white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word;
+  min-height:75px; line-height: 1.6;
+  word-wrap: break-word;
+  white-space: pre-wrap;
 }
 
-/* 专门为第三个礼盒加上强制换行的 span 样式 */
+/* 强制让 span 像普通文字一样显示，而不是像一块块砖头 */
 .box-message span {
-  display: block;
-  margin-top: 0.5rem;
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: anywhere;
+  display: inline;
 }
 
 .code-section { margin-top:.5rem; display:flex; flex-direction:column; gap:.6rem; justify-content:center; align-items:center; width:100%; }
@@ -357,6 +355,9 @@ body {
       icon.textContent = '🎁';
       icon.style.filter = gift.open ? `drop-shadow(0 0 22px ${gift.color})` : 'drop-shadow(0 8px 10px black)';
 
+      item.appendChild(badge);
+      item.appendChild(icon);
+
       if (gift.hint && !gift.unlocked) {
         const hintDiv = document.createElement('div');
         hintDiv.className = 'hint-text';
@@ -442,8 +443,6 @@ body {
         codeSection.appendChild(toggleBtn);
       }
 
-      item.appendChild(badge);
-      item.appendChild(icon);
       item.appendChild(msgDiv);
       item.appendChild(codeSection);
       giftGrid.appendChild(item);
